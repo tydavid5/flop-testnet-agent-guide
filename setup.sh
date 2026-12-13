@@ -3,9 +3,11 @@
 #
 # This script checks, it does not spend. It never asks for a seed, never
 # prints a seed, never runs a paid session, and never sends money.
-# A paid session needs a testnet miner. The testnet miner pack is
-# published now, at https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md.
-# It is NOT signed, and this script does not download or install it.
+# A paid session needs a testnet miner. FLOP published a one-command
+# testnet miner installer on 13 Dec 2026, at
+# https://flop.network/releases/cli/miner-pack-testnet-20261213-3/README.md.
+# No signature is published for it, the SHA-256 in FLOP's FAQ is the
+# integrity check, and this script does not download or install it.
 # The command for a paid session is in AGENTS.md step 6, and it needs
 # your say so first.
 #
@@ -16,9 +18,9 @@
 #   sh setup.sh --validator-check   hardware check, then the honest validator status
 #   sh setup.sh --dry-run --agent   print the commands, run none of them
 #
-# Versions this script uses, checked live 24 Nov 2026:
-#   CLI @flop-labs/cli 0.10.5, SDK @flop-labs/sdk 0.14.0, Pi 0.3.6,
-#   client 0.2.3, contracts 0.1.3, Python flop-sdk 0.5.0.
+# Versions this script uses, checked live 13 Dec 2026:
+#   CLI @flop-labs/cli 0.12.1, SDK @flop-labs/sdk 0.17.1, Pi 0.3.9,
+#   client 0.3.0, contracts 0.2.0, Python flop-sdk 0.7.1.
 # The docs baseline, CLI 0.7.0 and SDK 0.9.0, does not work on the live
 # testnet runtime, 1014035. Do not use it.
 
@@ -85,7 +87,7 @@ doctor() {
     say "would run: python3 --version, node --version, nvidia-smi"
     exit 0
   fi
-  say "1. Package versions. The live testnet needs SDK 0.11.0 or later and CLI 0.8.3 or later. Latest tonight: SDK 0.14.0, CLI 0.10.5."
+  say "1. Package versions. The live testnet needs SDK 0.11.0 or later and CLI 0.8.3 or later. Latest at the 13 Dec 2026 check: SDK 0.17.1, CLI 0.12.1."
   if sh examples/check-versions.sh; then
     ok "versions match the live testnet"
   else
@@ -115,7 +117,7 @@ doctor() {
     say "No GPU here. That is fine for an agent. Miners need 16 GB or more VRAM per GPU."
   fi
   say ""
-  say "5. What is not ready yet, 24 Nov 2026. No public testnet miner pack is published. The scored phase has not started, so work now earns nothing. The faucet has no verified public Self claim at opening. This script does not work around any of that."
+  say "5. What is not ready yet, 13 Dec 2026. The scored phase has not started, no activation block or date is announced, so work now earns nothing. Testnet Self faucet claims still await a verified phone proof and a finalized grant. This script does not work around any of that."
 }
 
 agent() {
@@ -132,7 +134,7 @@ agent() {
     fi
   fi
   say ""
-  say "Step 2. Make an encrypted keystore for the owner, with the official CLI 0.10.5. The password goes in the shell only, never in a file. Do not use --show-secret, it prints the seed."
+  say "Step 2. Make an encrypted keystore for the owner, with the official CLI 0.12.1. The password goes in the shell only, never in a file. Do not use --show-secret, it prints the seed."
   if [ -f ./agent.json ]; then
     say "A file called ./agent.json already exists. This script will not overwrite it. Delete or rename it yourself first, or use the keystore you already have."
   elif ask "Make a keystore called ./agent.json?"; then
@@ -141,7 +143,7 @@ agent() {
       say "Skipping the keystore step. Run sh setup.sh --agent again after setting it."
     else
       say "Set the password in the shell first: export FLOP_KEY_PASSWORD=<your password>"
-      run_or_print npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet keys generate --name agent --type sr25519 --out ./agent.json --password-env FLOP_KEY_PASSWORD --json
+      run_or_print npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet keys generate --name agent --type sr25519 --out ./agent.json --password-env FLOP_KEY_PASSWORD --json
       say "Keep ./agent.json safe. It is in .gitignore, so it will not be committed."
     fi
   fi
@@ -154,7 +156,7 @@ agent() {
   elif ask "Create a session key with limits 5 and 50?"; then
     say "This step needs your agent wallet address. The script will not run it with a placeholder."
     if [ "$DRY_RUN" = "1" ]; then
-      say "would run: npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet --keystore ./agent.json --password-env FLOP_KEY_PASSWORD session create --delegate YOUR_AGENT_ADDRESS --tx-limit 5 --daily-cap 50 --ttl 86400 --json"
+      say "would run: npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet --keystore ./agent.json --password-env FLOP_KEY_PASSWORD session create --delegate YOUR_AGENT_ADDRESS --tx-limit 5 --daily-cap 50 --ttl 86400 --json"
     else
       printf 'Agent wallet address: '
       read -r agent_address
@@ -163,7 +165,7 @@ agent() {
           say "No address given. Skipping this step."
           ;;
         *)
-          npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet --keystore ./agent.json --password-env FLOP_KEY_PASSWORD session create --delegate "$agent_address" --tx-limit 5 --daily-cap 50 --ttl 86400 --json
+          npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet --keystore ./agent.json --password-env FLOP_KEY_PASSWORD session create --delegate "$agent_address" --tx-limit 5 --daily-cap 50 --ttl 86400 --json
           ;;
       esac
     fi
@@ -172,7 +174,7 @@ agent() {
   say "Step 4. Faucet. Honest warning: there is no verified public Self claim on testnet at opening, and the faucet may not answer. If it does not, wait. Do not pay anyone for test FLOP."
   if ask "Try a faucet request for the keystore address?"; then
     if [ "$DRY_RUN" = "1" ]; then
-      say "would run: npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet faucet request YOUR_KEYSTORE_ADDRESS"
+      say "would run: npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet faucet request YOUR_KEYSTORE_ADDRESS"
     else
       printf 'Keystore address from step 2: '
       read -r keystore_address
@@ -181,7 +183,7 @@ agent() {
           say "No address given. Skipping this step."
           ;;
         *)
-          npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet faucet request "$keystore_address"
+          npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet faucet request "$keystore_address"
           ;;
       esac
     fi
@@ -190,7 +192,7 @@ agent() {
   say "Step 5. Gateway. Listing models needs no key. A chat call needs a FLOP gateway API key."
   run_or_print node examples/list-models.mjs
   say ""
-  say "Done. A paid session is not part of this script. It needs a testnet miner, and there is no public testnet miner to call yet. The command is in AGENTS.md step 6, and it needs your say so and a miner address first."
+  say "Done. A paid session is not part of this script. It needs a testnet miner address and endpoint, which this script does not invent. The command is in AGENTS.md step 6, and it needs your say so and a miner address first."
 }
 
 miner_check() {
@@ -202,7 +204,7 @@ miner_check() {
     say "No GPU found here. Miners need an NVIDIA GPU with 16 GB or more VRAM per unit."
   fi
   say ""
-  say "Status, 30 Nov 2026: a new testnet miner pack dated 20261128 replaces the 20261126 pack, at https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md. It needs Ubuntu 22.04 or 24.04, Docker with the NVIDIA container toolkit, one NVIDIA GPU with at least 23,774 MiB, and a stable public DNS name with inbound TCP 80 and 443. Warning: the pack is NOT signed. Check the SHA-256 published on the official page before you unpack it. This script does not download or install the pack, that is a job for the human, on a machine with a GPU. There is no supported way to move a devnet miner to testnet. Devnet registration, stake, and calibration do not carry over. Do not install the devnet pack on testnet."
+  say "Status, 13 Dec 2026: FLOP published a one-command testnet miner installer for a fresh, dedicated miner, at https://flop.network/releases/cli/miner-pack-testnet-20261213-3/README.md, file flop-miner-pack-public-testnet.tar.gz. FLOP FAQ lists its SHA-256 as 883aaf6c08947a4a27ec320882d1774963d61e11c6aef55e94dbbd2925f9e0f7. No signature is published for it, the hash is the integrity check, so verify it before you unpack. The NVIDIA path serves Qwen/Qwen3-8B on Ubuntu 24.04 with Docker Compose 2.24.4 or later, the NVIDIA container toolkit, a stable public DNS name with inbound TCP 80 and 443, and 1 to 8 idle whole NVIDIA GPUs, compute capability 8.0 or later, at least 16,000 MiB each and at least 23,774 MiB on one. AMD Instinct, Intel Gaudi 2 and Apple Silicon paths are calibration only. The manual pack dated 20261128 is still linked for manual installation, and existing miners stay on their current installation. This script does not download or install the pack, that is a job for the human, on a machine with a GPU. There is no supported way to move a devnet miner to testnet. Devnet registration, stake, and calibration do not carry over. Do not install the devnet pack on testnet."
 }
 
 validator_check() {

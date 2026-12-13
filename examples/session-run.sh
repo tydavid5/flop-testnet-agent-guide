@@ -6,7 +6,7 @@
 #   sh examples/session-run.sh
 # Ask the human for the miner address, the endpoint, and permission to spend
 # before you run this. Do not invent a miner. Do not use a devnet miner.
-# Do not use --new-wallet on testnet. Use an encrypted keystore instead.
+# Do not use --new-wallet for this path. Use an encrypted keystore instead.
 set -eu
 : "${MINER_SS58:?Set MINER_SS58 to the miner SS58 address}"
 : "${MODEL:=qwen/qwen2.5-0.5b-instruct}"
@@ -15,7 +15,7 @@ set -eu
 : "${KEYSTORE:?Set KEYSTORE to the keystore file path}"
 : "${PASSWORD_ENV:?Set PASSWORD_ENV to the env var name holding the keystore password}"
 : "${ENDPOINT:=http://127.0.0.1:8645}"
-npx --yes --package @flop-labs/cli@0.10.5 flop --network testnet --keystore "$KEYSTORE" --password-env "$PASSWORD_ENV" session run \
+npx --yes --package @flop-labs/cli@0.12.1 flop --network testnet --keystore "$KEYSTORE" --password-env "$PASSWORD_ENV" session run \
   --miner "$MINER_SS58" \
   --model "$MODEL" \
   --prompt "$PROMPT" \

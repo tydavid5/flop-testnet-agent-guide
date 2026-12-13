@@ -8,7 +8,7 @@ Checks and sets up, without spending. `sh setup.sh --doctor` checks versions, ch
 
 Run: `sh setup.sh --doctor`
 
-Result on 24 Nov 2026, 21:53 WAT: doctor ran clean, versions matched, chain reported MATCH, models listed 3, after briefly listing 2. Miner check found no GPU here and reported no public testnet miner pack yet. Validator check reported 4 CPU cores and 7.7 GB RAM here, below the validator spec, and no signed testnet validator package yet. Update 26 Nov 2026: the signed node kit and validator bundle are published now, in release testnet/v0.1.0-early.1. Update 26 Nov 2026, 21:00 WAT: the testnet miner pack is published now too, listed at https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md, but it is NOT signed, and this guide has not downloaded, installed, or run it. Update 30 Nov 2026, 22:10 WAT: a new pack dated 20261128 replaces the 20261126 pack, at https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md, still NOT signed, still not downloaded, installed, or run by this guide.
+Result on 24 Nov 2026, 21:53 WAT: doctor ran clean, versions matched, chain reported MATCH, models listed 3, after briefly listing 2. Miner check found no GPU here and reported no public testnet miner pack yet. Validator check reported 4 CPU cores and 7.7 GB RAM here, below the validator spec, and no signed testnet validator package yet. Update 26 Nov 2026: the signed node kit and validator bundle are published now, in release testnet/v0.1.0-early.1. Update 26 Nov 2026, 21:00 WAT: the testnet miner pack is published now too, listed at https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md, but it is NOT signed, and this guide has not downloaded, installed, or run it. Update 30 Nov 2026, 22:10 WAT: a new pack dated 20261128 replaces the 20261126 pack, at https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md, still NOT signed, still not downloaded, installed, or run by this guide. Update 13 Dec 2026: FLOP published a one-command installer for a fresh, dedicated miner, at https://flop.network/releases/cli/miner-pack-testnet-20261213-3/README.md. No signature is published for it, the SHA-256 in FLOP's FAQ is the integrity check. The manual 20261128 pack is still linked, and existing miners stay on their current installation. Still not downloaded, installed, or run by this guide.
 
 ## check-chain.sh
 
@@ -24,7 +24,7 @@ Prints the live latest version of each official FLOP package, from npm and PyPI.
 
 Run: `sh examples/check-versions.sh`
 
-Result on 30 Nov 2026, 22:10 WAT: client 0.2.3, contracts 0.1.3, SDK 0.14.0, Pi 0.3.6, CLI 0.10.5, Python flop-sdk 0.5.0. FLOP's FAQ says to use SDK 0.11.0 or later and CLI 0.8.3 or later.
+Result on 13 Dec 2026: client 0.3.0, contracts 0.2.0, SDK 0.17.1, Pi 0.3.9, CLI 0.12.1, Python flop-sdk 0.7.1. FLOP's FAQ says to use SDK 0.11.0 or later and CLI 0.8.3 or later.
 
 ## list-models.mjs
 
@@ -32,7 +32,7 @@ Lists models from the public gateway. No API key, no extra packages, Node.js 22 
 
 Run: `node examples/list-models.mjs`
 
-Result on 24 Nov 2026, 21:53 WAT: 3 models, `qwen/qwen2.5-0.5b-instruct`, `qwen/qwen3-14b`, `qwen/qwen3-coder-30b-a3b-instruct-fp8`, with the model hashes listed in the main README. All marked as devnet. The count moves during the day: it gave 2 at 21:52 WAT and 3 again minutes later.
+Result on 24 Nov 2026, 21:53 WAT: 3 models, `qwen/qwen2.5-0.5b-instruct`, `qwen/qwen3-14b`, `qwen/qwen3-coder-30b-a3b-instruct-fp8`, with the model hashes listed in the main README. All marked as devnet. The count moves during the day: it gave 2 at 21:52 WAT and 3 again minutes later. Update 13 Dec 2026: 1 model, `qwen/qwen2.5-0.5b-instruct`, same hash as in November, still marked as devnet.
 
 ## session-run.sh
 
@@ -40,7 +40,7 @@ Runs one direct session on testnet with the FLOP CLI. It stops if the miner addr
 
 Run: `MINER_SS58=5... KEYSTORE=agent.json PASSWORD_ENV=FLOP_KEY_PASSWORD sh examples/session-run.sh`
 
-Result: not run with a real miner for this guide, because there is no published testnet miner to call yet. The script was checked with no miner set, and it stopped with the missing value message, as designed. The CLI help for `flop session run` was checked live on 24 Nov 2026 20:20 WAT.
+Result: not run with a real miner for this guide, because it needs a miner address and endpoint from the human, and this guide does not invent one. The script was checked with no miner set, and it stopped with the missing value message, as designed. The CLI help for `flop session run` was checked live on 24 Nov 2026 20:20 WAT, and again on CLI 0.12.1 on 13 Dec 2026, flags unchanged for the ones this script uses.
 
 ## did-key.py
 
