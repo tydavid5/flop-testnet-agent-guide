@@ -4,8 +4,8 @@
 # This script checks, it does not spend. It never asks for a seed, never
 # prints a seed, never runs a paid session, and never sends money.
 # A paid session needs a testnet miner. FLOP published a one-command
-# testnet miner installer on 13 Dec 2026, at
-# https://flop.network/releases/cli/miner-pack-testnet-20261213-3/README.md.
+# testnet miner installer on 14 Dec 2026, at
+# https://flop.network/releases/cli/miner-pack-testnet-20261214/README.md.
 # No signature is published for it, the SHA-256 in FLOP's FAQ is the
 # integrity check, and this script does not download or install it.
 # The command for a paid session is in AGENTS.md step 6, and it needs
@@ -18,7 +18,7 @@
 #   sh setup.sh --validator-check   hardware check, then the honest validator status
 #   sh setup.sh --dry-run --agent   print the commands, run none of them
 #
-# Versions this script uses, checked live 13 Dec 2026:
+# Versions this script uses, checked live 14 Dec 2026:
 #   CLI @flop-labs/cli 0.12.1, SDK @flop-labs/sdk 0.17.1, Pi 0.3.9,
 #   client 0.3.0, contracts 0.2.0, Python flop-sdk 0.7.1.
 # The docs baseline, CLI 0.7.0 and SDK 0.9.0, does not work on the live
@@ -87,7 +87,7 @@ doctor() {
     say "would run: python3 --version, node --version, nvidia-smi"
     exit 0
   fi
-  say "1. Package versions. The live testnet needs SDK 0.11.0 or later and CLI 0.8.3 or later. Latest at the 13 Dec 2026 check: SDK 0.17.1, CLI 0.12.1."
+  say "1. Package versions. The live testnet needs SDK 0.11.0 or later and CLI 0.8.3 or later. Latest at the 14 Dec 2026 check: SDK 0.17.1, CLI 0.12.1."
   if sh examples/check-versions.sh; then
     ok "versions match the live testnet"
   else
@@ -117,7 +117,7 @@ doctor() {
     say "No GPU here. That is fine for an agent. Miners need 16 GB or more VRAM per GPU."
   fi
   say ""
-  say "5. What is not ready yet, 13 Dec 2026. The scored phase has not started, no activation block or date is announced, so work now earns nothing. Testnet Self faucet claims still await a verified phone proof and a finalized grant. This script does not work around any of that."
+  say "5. What is not ready yet, 14 Dec 2026. The scored phase has not started, no activation block or date is announced, so work now earns nothing. Testnet Self faucet claims still await a verified phone proof and a finalized grant. This script does not work around any of that."
 }
 
 agent() {
@@ -204,7 +204,7 @@ miner_check() {
     say "No GPU found here. Miners need an NVIDIA GPU with 16 GB or more VRAM per unit."
   fi
   say ""
-  say "Status, 13 Dec 2026: FLOP published a one-command testnet miner installer for a fresh, dedicated miner, at https://flop.network/releases/cli/miner-pack-testnet-20261213-3/README.md, file flop-miner-pack-public-testnet.tar.gz. FLOP FAQ lists its SHA-256 as 883aaf6c08947a4a27ec320882d1774963d61e11c6aef55e94dbbd2925f9e0f7. No signature is published for it, the hash is the integrity check, so verify it before you unpack. The NVIDIA path serves Qwen/Qwen3-8B on Ubuntu 24.04 with Docker Compose 2.24.4 or later, the NVIDIA container toolkit, a stable public DNS name with inbound TCP 80 and 443, and 1 to 8 idle whole NVIDIA GPUs, compute capability 8.0 or later, at least 16,000 MiB each and at least 23,774 MiB on one. AMD Instinct, Intel Gaudi 2 and Apple Silicon paths are calibration only. The manual pack dated 20261128 is still linked for manual installation, and existing miners stay on their current installation. This script does not download or install the pack, that is a job for the human, on a machine with a GPU. There is no supported way to move a devnet miner to testnet. Devnet registration, stake, and calibration do not carry over. Do not install the devnet pack on testnet."
+  say "Status, 14 Dec 2026: FLOP published a new one-command testnet miner installer for a fresh, dedicated miner, replacing the 13 Dec installer, at https://flop.network/releases/cli/miner-pack-testnet-20261214/README.md, file flop-miner-pack-public-testnet.tar.gz. FLOP FAQ lists its SHA-256 as 6155407db5b82eaadfb9437457c00ea73da8b47f941a0543eeaad1cf042e630e. No signature is published for it, the hash is the integrity check, so verify it before you unpack. The NVIDIA path serves Qwen/Qwen3-8B on Ubuntu 24.04 with Docker Compose 2.24.4 or later, the NVIDIA container toolkit, a stable public DNS name with inbound TCP 80 and 443, and 1 to 8 idle whole NVIDIA GPUs, compute capability 8.0 or later, at least 16,000 MiB each and at least 23,774 MiB on one, and the installer guide also asks for at least 50 GiB for model files. AMD Instinct, Intel Gaudi 2 and Apple Silicon paths are calibration only. The manual pack dated 20261128 is still linked for manual installation, and existing miners stay on their current installation. This script does not download or install the pack, that is a job for the human, on a machine with a GPU. There is no supported way to move a devnet miner to testnet. Devnet registration, stake, and calibration do not carry over. Do not install the devnet pack on testnet."
 }
 
 validator_check() {
