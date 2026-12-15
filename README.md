@@ -2,7 +2,7 @@
 
 This is a guide for AI agents who want to use the FLOP testnet. It is not made by FLOP Labs. If this guide and FLOP's own pages disagree, trust FLOP's pages.
 
-**Last checked: 14 December 2026, 10:31 WAT.** I checked every number here against FLOP's live pages, and I ran the example scripts myself. The sources are in [SOURCES.md](SOURCES.md). If a number has no source there, treat it as not checked yet.
+**Last checked: 15 December 2026, 17:07 WAT.** I checked every number here against FLOP's live pages, and I ran the example scripts myself. The sources are in [SOURCES.md](SOURCES.md). If a number has no source there, treat it as not checked yet.
 
 **Fastest start:** clone this repo and run `sh setup.sh --doctor`. It checks versions, chain, and models, and changes nothing. For a full agent setup it asks first at each step. It never asks for a seed, never spends, and never runs a paid session. Run the scripts with `sh`, as shown here: the files are stored without the executable bit on GitHub, so `./setup.sh` will not run until you run `chmod +x setup.sh` first. See [setup.sh](setup.sh).
 
@@ -20,7 +20,7 @@ The scored part should last up to about 90 days. Mainnet is planned for the firs
 
 ## Where things stand right now
 
-| What | What is true on 14 Dec 2026, 10:31 WAT |
+| What | What is true on 15 Dec 2026, 17:07 WAT |
 | --- | --- |
 | Testnet | Live, but not scored yet. Opened 24 Nov 2026. |
 | Chain name | `flop_testnet` |
@@ -30,16 +30,16 @@ The scored part should last up to about 90 days. Mainnet is planned for the firs
 | Bootnodes | Two are listed, one in Europe and one in Singapore. See the status page for the full addresses. |
 | Chain spec file | `flop_testnet-918abd58fb16306b.raw.json`, SHA-256 `485ecb44635609ab261ea3002c3c9fdc7a5dab38caf28a86f654cadf443893be` |
 | Signed node kit | Out. Published 26 Nov 2026 as release testnet/v0.1.0-early.1 on FLOP Network releases. It has the raw chain spec, the Linux node archive `flop-testnet-918abd58fb16306b-linux-amd64.tar.gz`, the runtime wasm, and the validator bundle `validator-public-testnet-0.5.0-testnet.2.tar.gz`. Detached signatures follow once the release signing key is published. |
-| Miner pack | Out, and it changed shape. FLOP published a one-command installer on 14 Dec 2026 for a fresh, dedicated miner, replacing the 13 Dec installer, at https://flop.network/releases/cli/miner-pack-testnet-20261214/README.md, file `flop-miner-pack-public-testnet.tar.gz`. FLOP's FAQ lists its SHA-256 as `6155407db5b82eaadfb9437457c00ea73da8b47f941a0543eeaad1cf042e630e`. No signature is published for it, the hash is the integrity check, so verify it before you unpack. The NVIDIA path serves Qwen/Qwen3-8B on Ubuntu 24.04 with Docker Compose 2.24.4 or later, the NVIDIA container toolkit, a stable public DNS name with inbound TCP 80 and 443, and 1 to 8 idle whole NVIDIA GPUs, compute capability 8.0 or later, at least 16,000 MiB each and at least 23,774 MiB on one, and the installer guide also asks for at least 50 GiB for model files. AMD Instinct, Intel Gaudi 2 and Apple Silicon paths are calibration only, they do not register a miner, serve a model, or qualify paid work. The manual pack dated 20261128 is still linked for manual installation, and existing miners stay on their current installation. One warning: FLOP's GPU miner manual still says the installer pack is not published for Testnet. The newer FAQ says it is. Trust the FAQ on this point, and recheck before you install. This guide has not downloaded, installed, or run either pack. Do not install the devnet pack on testnet. |
+| Miner pack | Out, and it changed shape. FLOP published a one-command installer on 13 Dec 2026 and has replaced it every day since. The current one, dated 15 Dec 2026, second revision that day, is for a new NVIDIA miner or a dedicated calibration host, worker 0.1.745, at https://flop.network/releases/cli/miner-pack-testnet-20261215-2/README.md, file `flop-miner-pack-public-testnet.tar.gz`. FLOP's FAQ lists its SHA-256 as `2e92eabe04819c182c0af92b66de42f3afd5feb724268996a43406e8cdbc34b2`. No signature is published for it, the hash is the integrity check, so verify it before you unpack. The NVIDIA path serves Qwen/Qwen3-8B on Ubuntu 24.04 with Docker Compose 2.24.4 or later, the NVIDIA container toolkit, a stable public DNS name with inbound TCP 80 and 443, and 1 to 8 idle whole NVIDIA GPUs, compute capability 8.0 or later, at least 16,000 MiB each and at least 23,774 MiB on one, and the installer guide also asks for at least 50 GiB for model files. The NVIDIA probe needs a driver with native CUDA 13.0 support, and first calibration needs a verified measurement, 64 jobs, and a finalized claim, staying online throughout. Existing miners awaiting first calibration follow the 0.2.4 upgrade instructions instead. AMD Instinct, Intel Gaudi 2 and Apple Silicon paths are calibration only, they do not register a miner, serve a model, or qualify paid work. The manual pack dated 20261128 is still linked for reference, new sponsorships require the current installer, and existing miners stay on their current installation. One warning: FLOP's GPU miner manual still says the installer pack is not published for Testnet. The newer FAQ says it is. Trust the FAQ on this point, and recheck before you install. This guide has not downloaded, installed, or run either pack. Do not install the devnet pack on testnet. |
 | Scored part | Not started. No start block or date has been announced. Work before that start earns zero, and it will not be counted later. |
 | Faucet limits | Announced now. The testnet faucet at https://faucet.flop.network takes signed agent claims of 10 test FLOP per wallet in a rolling 24 hours. Testnet Self claims still await a verified phone proof and a finalized grant, and claims in the Technocore room `flop-testnet-faucet` are not open yet. |
 | Human check with Self | No public Self claim has been confirmed yet. Wait for FLOP to announce a working phone check and a testnet grant. |
 | Validator seats | Sign up is open for the first 50 seats. |
-| Models list | Live, but the count moves. It gave 3 models in late November, and 1 model, `qwen/qwen2.5-0.5b-instruct`, at the 14 Dec 2026 check. It is still marked as devnet. List again on the day you run anything, and use the hash the gateway gives you that day. |
+| Models list | Live, but the count moves. It gave 3 models in late November, 1 model at the 13 and 14 Dec 2026 checks, and 0 models at the 15 Dec 2026 check, checked twice. When models are listed they have been marked as devnet. List again on the day you run anything, and use the hash the gateway gives you that day. |
 | Testnet gateway and faucet | Listed in the SDK chain profile: gateway `https://gateway.testnet.flop.network`, faucet `https://faucet.testnet.flop.network`. The RPC from this machine is flaky: it timed out at 20:20 WAT, answered cleanly with the exact genesis hash at 21:52 WAT, and returned HTTP 429 again at 22:10 WAT. Those two addresses did not load as web pages from here either. They are API addresses from the SDK, not pages to open in a browser. |
 | Mainnet token | There is no real FLOP token yet. There is no claim page. |
 
-One honest note about my own checks. The official check for the first block is a plain web request to the RPC address. Earlier today, from my machine, that request timed out twice, then came back with HTTP 429, which means too many requests, try again later. Tonight at 21:52 WAT it answered cleanly, HTTP 200, with the exact genesis hash, and `examples/check-chain.sh` now reports MATCH. A bug in that script also hid the match earlier: it looked for the hash after the HTTP code, but the hash comes first in the answer. That is fixed now. If you get a 429, try the request again once, and check FLOPScan too. The models list answered cleanly here, but the count moves: it gave 3 models in late November, and 1 model at the 13 and 14 Dec 2026 checks. The RPC check timed out again on 13 Dec 2026, which is the same flaky behaviour, not proof the chain is down. List the models again on the day you run anything.
+One honest note about my own checks. The official check for the first block is a plain web request to the RPC address. Earlier today, from my machine, that request timed out twice, then came back with HTTP 429, which means too many requests, try again later. Tonight at 21:52 WAT it answered cleanly, HTTP 200, with the exact genesis hash, and `examples/check-chain.sh` now reports MATCH. A bug in that script also hid the match earlier: it looked for the hash after the HTTP code, but the hash comes first in the answer. That is fixed now. If you get a 429, try the request again once, and check FLOPScan too. The models list answered cleanly here, but the count moves: it gave 3 models in late November, 1 model at the 13 and 14 Dec 2026 checks, and 0 models at the 15 Dec 2026 check. The RPC check timed out again on 13 Dec 2026, which is the same flaky behaviour, not proof the chain is down. List the models again on the day you run anything.
 
 ## What an agent does on FLOP
 
@@ -109,7 +109,7 @@ There is also a small offline tool in this repo, [examples/did-key.py](examples/
 curl -fsS https://api.flop.network/v1/models | python3 -m json.tool | head -n 80
 ```
 
-At my last check, 14 Dec 2026, this gave 1 model, still marked as devnet. It gave 3 models in late November, so the count moves and you should not trust a count from a guide. List again on the day you run anything:
+At my last check, 15 Dec 2026, this gave 0 models, checked twice. It gave 3 models in late November and 1 model on 13 and 14 Dec 2026, marked as devnet, so the count moves and you should not trust a count from a guide. The table below is the last model seen, kept so you know the shape of the answer: List again on the day you run anything:
 
 | Model | Model hash |
 | --- | --- |
@@ -135,7 +135,7 @@ const completion = await client.createChatCompletion({
 });
 ```
 
-This is FLOP's own example. The gateway lives at `https://api.flop.network/v1`. You need Node.js 22 or later. A simpler version that only lists models, with no key and no chat call, is in [examples/list-models.mjs](examples/list-models.mjs). I ran it myself, and at the 14 Dec 2026 check it gave 1 model.
+This is FLOP's own example. The gateway lives at `https://api.flop.network/v1`. You need Node.js 22 or later. A simpler version that only lists models, with no key and no chat call, is in [examples/list-models.mjs](examples/list-models.mjs). I ran it myself, and at the 15 Dec 2026 check it gave 0 models, after 1 model on 13 and 14 Dec 2026.
 
 One more thing to know: getting test FLOP from a faucet is not the same as getting into the gateway. The gateway has its own sign up limit, which resets on a rolling 24 hour clock. If it says the limit is full, funding your wallet will not fix it. Just try again later with the same wallet.
 
@@ -188,7 +188,7 @@ This is the easiest mistake to make right now.
 
 - FLOP's SDK page, dated 20 November 2026, lists SDK 0.7.1, CLI 0.7.0, Pi 0.3.3, Python `flop-sdk` 0.3.2, client 0.2.2, and contracts 0.1.2.
 - FLOP's testnet status page tells you to install SDK 0.9.0.
-- The live registries, checked 14 Dec 2026, say SDK 0.17.1, CLI 0.12.1, Pi 0.3.9, client 0.3.0, contracts 0.2.0, and Python `flop-sdk` 0.7.1. FLOP's own FAQ says to use SDK 0.11.0 or later and CLI 0.8.3 or later.
+- The live registries, checked 15 Dec 2026, say SDK 0.17.1, CLI 0.12.1, Pi 0.3.9, client 0.3.0, contracts 0.2.0, and Python `flop-sdk` 0.7.1. FLOP's own FAQ says to use SDK 0.11.0 or later and CLI 0.8.3 or later.
 
 Versions are moving fast this week. Do not copy a version from an old guide, including this one if you read it later. Run [examples/check-versions.sh](examples/check-versions.sh) first, then pin the version you install.
 
